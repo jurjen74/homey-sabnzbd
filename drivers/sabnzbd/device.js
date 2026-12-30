@@ -29,7 +29,9 @@ class SabnzbdDevice extends Homey.Device {
 
   _startPolling(intervalSeconds) {
     const secs = intervalSeconds ?? this.getSetting('poll_interval') ?? 10;
-    this._pollTimer = this.homey.setInterval(() => this._poll(), secs * 1000);
+    this._pollTimer = this.homey.setInterval(() => {
+      this._poll().catch((err) => this.error(err));
+    }, secs * 1000);
     this._poll().catch((err) => this.error(err)); // immediate first poll
   }
 
